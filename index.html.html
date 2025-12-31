@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Villa Galle - Sri Lanka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #0f766e;
+      --secondary: #f5f5f5;
+      --accent: #d4af37;
+      --dark: #1f2937;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-logo {
+      color: #0f766e;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1f2937;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid #0f766e;
+      background: white;
+      color: #0f766e;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .lang-btn:hover {
+      background: #0f766e;
+      color: white;
+    }
+
+    /* HERO SLIDER */
+    .hero-section {
+      margin-top: 70px;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-text {
+      max-width: 800px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      margin: 5px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      cursor: pointer;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0d5f59;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 2px solid white;
+      color: white;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--primary);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .lang-content {
+      margin-bottom: 20px;
+    }
+
+    .si {
+      display: none;
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .feature {
+      background: var(--secondary);
+      padding: 30px;
+      border-radius: 20px;
+      transition: transform 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .feature h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      height: 220px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      cursor: pointer;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 15px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      border-radius: 30px;
+      padding: 60px 40px;
+    }
+
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-form {
+      max-width: 500px;
+      margin: 30px auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .contact-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .map-container {
+      margin-top: 20px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 250px;
+      border: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111827;
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+
+    /* WHATSAPP BUTTON */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      text-decoration: none;
+      z-index: 2000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* ANIMATIONS */
+    .fade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+      
+      section {
+        padding: 60px 6%;
+      }
+      
+      .nav-links {
+        gap: 10px;
+        font-size: 0.9rem;
+      }
+      
+      .nav-container {
+        padding: 10px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-container">
+      <strong class="nav-logo">Luxury Villa Galle</strong>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Facilities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <button class="lang-btn" onclick="toggleLang()">EN | සිංහල</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero-section">
+    <div class="slider">
+      <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1600')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1600')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Luxury Villa in Galle</h1>
+        <p>Relax • Refresh • Reconnect in Southern Sri Lanka</p>
+        <a href="#contact" class="btn btn-primary">Book Now</a>
+        <a href="https://wa.me/94769995512" class="btn btn-outline">WhatsApp Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="fade">
+    <div class="section-title">
+      <h2 class="en">About Our Villa</h2>
+      <h2 class="si">අපේ විලා ගැන</h2>
+    </div>
+    <div class="about">
+      <div>
+        <div class="lang-content en">
+          <p>
+            Nestled in the heart of Galle, our luxury villa offers a peaceful escape with modern comfort and Sri Lankan hospitality.
+            Located close to Galle Fort and beautiful beaches, it is perfect for families, couples, and travelers seeking relaxation.
+          </p>
+          <br>
+          <p>Experience the perfect blend of traditional charm and contemporary luxury in one of Sri Lanka's most historic coastal cities.</p>
+        </div>
+        <div class="lang-content si">
+          <p>
+            ගාල්ල නගරයේ හදවතේ පිහිටි අපගේ සුඛෝපභෝගී විලා එක, නිදහස් හා සුවපහසු නිවාඩුවක් සඳහා ඉතාමත් සුදුසු ස්ථානයක්. පෞද්ගලික පුනළ්, නවීන කාමර සහ සාමකාමී පරිසරයක් මෙහි ඇත.
+          </p>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="Villa in Galle">
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="fade">
+    <div class="section-title">
+      <h2 class="en">Facilities & Services</h2>
+      <h2 class="si">පහසුකම් සහ සේවා</h2>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <h3>🏊 Private Pool</h3>
+        <p class="en">Enjoy your own relaxing swimming pool.</p>
+        <p class="si">ඔබේම පුද්ගලික පිහිනුම් තටාකය භුක්ති විඳින්න.</p>
+      </div>
+      <div class="feature">
+        <h3>📶 Free Wi-Fi</h3>
+        <p class="en">High-speed internet access.</p>
+        <p class="si">අධිවේගී අන්තර්ජාල පහසුකම.</p>
+      </div>
+      <div class="feature">
+        <h3>🏖️ Beach Nearby</h3>
+        <p class="en">Just minutes away from golden beaches.</p>
+        <p class="si">රන්වන් වෙරළ තීරයට මිනිත්තු කිහිපයක්.</p>
+      </div>
+      <div class="feature">
+        <h3>✈️ Airport Pickup</h3>
+        <p class="en">Comfortable transport on request.</p>
+        <p class="si">ඉල්ලීම මත ගුවන්තොටුපළ ප්‍රවාහනය.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="fade">
+    <div class="section-title">
+      <h2 class="en">Gallery</h2>
+      <h2 class="si">ඡායාරූප ගැලරිය</h2>
+    </div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=600" alt="Villa view" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600" alt="Luxury room" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=600" alt="Swimming pool" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Garden area" onclick="openLightbox(this)">
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" alt="Enlarged view">
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade">
+    <div class="contact">
+      <h2 class="en">Book Your Stay</h2>
+      <h2 class="si">ඔබේ නිවාඩුව වෙන්කරවා ගන්න</h2>
+      <p class="en">Email: wimukthi2010@gmail.com | Phone: +94 76 999 5512</p>
+      <p class="si">විද්‍යුත් තැපෑල: wimukthi2010@gmail.com | දුරකථන: +94 76 999 5512</p>
+      <br>
+      <p><strong class="en">Book via platforms:</strong><strong class="si">වේදිකා හරහා වෙන්කරවා ගන්න:</strong></p>
+      <a href="https://www.booking.com" class="btn btn-outline" target="_blank">Booking.com</a>
+      <a href="https://www.airbnb.com" class="btn btn-outline" target="_blank">Airbnb</a>
+      
+      <div class="contact-form">
+        <input type="text" id="name" placeholder="Your Name / ඔබේ නම" required>
+        <input type="email" id="email" placeholder="Your Email / විද්‍යුත් තැපෑල" required>
+        <textarea id="message" placeholder="Your Message / පණිවිඩය" required></textarea>
+        <button class="btn btn-outline" onclick="sendInquiry()">Send Inquiry / විමසීම යවන්න</button>
+      </div>
+      
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126646.44366364965!2d80.14617482468749!3d6.053518800000008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae173bb6932fce3%3A0x4a35b903f9c64c03!2sGalle!5e0!3m2!1sen!2slk!4v1234567890" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Luxury Villa Galle • Sri Lanka<br>
+    <small class="en">English | Sinhala</small>
+    <small class="si">ඉංග්‍රීසි | සිංහල</small>
+  </footer>
+
+  <!-- WHATSAPP FLOAT BUTTON -->
+  <a href="https://wa.me/94769995512" class="whatsapp-float" target="_blank">💬</a>
+
+  <script>
+    // Auto Slider
+    let slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+
+    setInterval(nextSlide, 5000);
+
+    // Language Toggle
+    function toggleLang() {
+      const siElements = document.querySelectorAll('.si');
+      const enElements = document.querySelectorAll('.en');
+      
+      siElements.forEach(el => {
+        el.style.display = el.style.display === 'none' || el.style.display === '' ? 'block' : 'none';
+      });
+      
+      enElements.forEach(el => {
+        el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      });
+    }
+
+    // Lightbox
+    function openLightbox(img) {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+
+    // Scroll Animations
+    document.addEventListener('scroll', () => {
+      document.querySelectorAll('.fade').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('show');
+        }
+      });
+    });
+
+    // Form Submission
+    function sendInquiry() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      if (name && email && message) {
+        alert('Thank you! Your inquiry has been sent. We will contact you soon.\n\nස්තූතියි! ඔබේ විමසීම යවා ඇත. අපි ඉක්මනින් ඔබව සම්බන්ධ කරන්නෙමු.');
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+      } else {
+        alert('Please fill in all fields.\nකරුණාකර සියලුම අංශ පුරවන්න.');
+      }
+    }
+
+    // Close lightbox with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+  </script>
+
+</body>
+</html>
